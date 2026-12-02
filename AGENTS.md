@@ -12,7 +12,7 @@ This document defines operational guidelines, security constraints, and verifica
 
 2. **Strict Expiry & Scope Enforcement (Security-First)**:
    - Always enforce expiry safety buffers in `getValidAccessToken()` and preserve decoupled identity vs. Drive/Sheets scope tracking.
-   - Run `npm audit --audit-level=high`, `gitleaks`, and `semgrep` (via `verify-gates.sh`) before committing or pushing. Never commit real OAuth client secrets or `.env` files.
+   - Run `npm audit --audit-level=high` before committing or pushing (and optional maintainer tooling such as `gitleaks`, `semgrep`, or `verify-gates.sh` if installed). Never commit real OAuth client secrets or `.env` files.
 
 3. **Test-Driven Development (`Red -> Green -> Refactor`)**:
    - Write failing Vitest / React Testing Library tests in `packages/google-auth/tests/` before modifying production code; never skip or weaken assertions.
@@ -26,14 +26,15 @@ This document defines operational guidelines, security constraints, and verifica
 ## Verification Command Registry
 
 ```bash
-# Deterministic SDLC quality gates
-~/.config/agent-harness/core/scripts/verify-gates.sh "$(pwd)"
-
-# Typecheck, lint, tests, and build
+# Standard baseline verification (required for all contributors)
 npm run check
 npm run lint
 npm test
 npm run build
+npm audit --audit-level=high
+
+# Optional maintainer SDLC quality gates (if qozara/agent-harness is installed)
+# ~/.config/agent-harness/core/scripts/verify-gates.sh "$(pwd)"
 ```
 
 ---
