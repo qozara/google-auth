@@ -46,3 +46,10 @@ npm audit --audit-level=high
 | Google Auth Core & React Package | `packages/google-auth/` |
 | Package Source & Tests | `packages/google-auth/src/`, `packages/google-auth/tests/` |
 | Package Manifest & Scripts | `package.json` |
+
+---
+
+## Infrastructure (`qozara/infra`)
+
+- This repository is a pure npm library package with **no** `qozara/infra` stack, Cloudflare DNS, Vercel project, or R2 resources.
+- If a hosted docs site, demo app, or custom domain is ever added, onboard it declaratively via a new isolated stack under `qozara/infra/stacks/<name>/` (reusing `modules/qozara-app`).
